@@ -1,0 +1,54 @@
+{
+  "source": "data/raw/train/train.json",
+  "num_examples": 6,
+  "examples": [
+    {
+      "id": "uit_010777",
+      "title": "Bồ Đào Nha",
+      "context": "Hệ thống giáo dục của Bồ Đào Nha được phân thành trước tuổi đi học (dưới 6 tuổi), giáo dục căn bản (9 năm, ba giai đoạn, bắt buộc), giáo dục trung học (3 năm, bắt buộc từ năm 2010), và giáo dục bậc cao (gồm giáo dục đại học và bách nghệ). Các trường đại học thường được tổ chức thành các khoa. Các học viện và trường cũng là tên gọi thông dụng cho các phân hiệu tự quản của các thể chế giáo dục bậc cao tại Bồ Đào Nha. Tỉ lệ biết chữ của người thành niên Bồ Đào Nha là 99%, tỷ lệ nhập học tiểu học là 100%.",
+      "question": "Tỉ lệ biết chữ của nười thành niên Bồ Đào Nha là bao nhiêu phần trăm?",
+      "answer": "99%",
+      "is_impossible": false
+    },
+    {
+      "id": "uit_003306",
+      "title": "Lịch sử thế giới",
+      "context": "Các xã hội rộng lớn cũng bắt đầu được dựng lên ở Trung Mỹ vào thời kỳ đó, người Maya và người Aztec ở Mesoamerica là những xã hội phát triển nhất. Khi nền văn hoá nguyên gốc của người Olmec dần tàn lụi, các thành bang lớn của người Maya chậm rãi vượt lên cả về số lượng và tầm ảnh hưởng, và văn hoá Maya phát triển ra khắp Yucatán và các vùng xung quanh. Đế quốc về sau này của người Aztec được xây dựng trên những nền văn hoá láng giềng và bị ảnh hưởng từ những dân tộc đã bị chinh phục, như người Toltec.",
+      "question": "Các khu vực nào chịu ảnh hưởng của nền văn hóa người Olmec trước sự phát triển của nó?",
+      "answer": "",
+      "is_impossible": true
+    },
+    {
+      "id": "uit_004471",
+      "title": "Thành phố Hồ Chí Minh",
+      "context": "Nhờ trầm tích Pleistocen, khu vực phía bắc Thành phố Hồ Chí Minh có được lượng nước ngầm khá phong phú. Nhưng về phía nam, trên trầm tích Holocen, nước ngầm thường bị nhiễm phèn, nhiễm mặn. Khu vực nội thành cũ có lượng nước ngầm đáng kể, tuy chất lượng không thực sự tốt, vẫn được khai thác chủ yếu ở ba tầng: 0–20 m, 60–90 m và 170–200 m (tầng trầm tích Miocen). Tại Quận 12, các huyện Hóc Môn và Củ Chi, chất lượng nước tốt, trữ lượng dồi dào, thường được khai thác ở tầng 60–90 m, trở thành nguồn nước bổ sung quan trọng.",
+      "question": "Nguồn nước ngầm chủ yếu được khai thác ở khu vực nào?",
+      "answer": "Quận 12, các huyện Hóc Môn và Củ Chi",
+      "is_impossible": false
+    },
+    {
+      "id": "uit_004805",
+      "title": "Giấy phép Tài liệu Tự do GNU",
+      "context": "Vào ngày 1 tháng 12 năm 2007, Jimmy Wales thông báo rằng những cuộc thảo luận và đàm phán lâu dài giữa Quỹ Phần mềm Tự do, Creative Commons, Quỹ Wikimedia và những tổ chức khác đã đưa ra một đề xuất được cả Quỹ Phần mềm Tự do lẫn Creative Commons hỗ trợ để điều chỉnh Giấy phép Tài liệu Tự do sao cho nó cho phép Quỹ Wikimedia có khả năng chuyển các dự án sang giấy phép Creative Commons Ghi công - Chia sẻ tương tự (CC-BY-SA) tương tự. Những thay đổi này được hiện thực trong Phiên bản 1.3 của GFDL.",
+      "question": "Khi nào đề xuất cấp quyền hỗ trợ điều chỉnh Giấy phép Tài liệu Tự do cho một số tổ chức được thi hành?",
+      "answer": "",
+      "is_impossible": true
+    },
+    {
+      "id": "uit_025734",
+      "title": "Samsung Electronics",
+      "context": "Do doanh thu điện thoại thông minh—đặc biệt doanh thu của thiết bị cầm tay giá thấp ở một số thị trường như Ấn Độ và Trung Quốc—Samsung đạt thu nhập kỉ lục trong Q3 2013. Lợi nhuận hoạt động trong khoảng thời gian này đã tăng lên khoảng 10.1 nghìn tỉ won (US$9.4 tỉ), một con số thúc đẩy bởi doanh thu chip bộ nhớ của khách hàng như Apple, Inc. Vào 14 tháng 10 năm 2013, Samsung Electronics công khai xin lỗi về việc sử dụng các thành phần tân trang lại từ máy tính bàn rẻ hơn để sửa thành sản phẩm cao cấp.",
+      "question": "Thị trường Ấn Độ và Trung Quốc đã giúp Samsung đạt thu nhập kỉ lục vào thời gian nào?",
+      "answer": "Q3 2013",
+      "is_impossible": false
+    },
+    {
+      "id": "uit_008280",
+      "title": "Malaysia",
+      "context": "Sắc tộc có ảnh hưởng lớn trong chính trị Malaysia, nhiều chính đảng dựa trên nền tảng dân tộc. Các hành động quả quyết như Chính sách Kinh tế mới và thay thế nó là Chính sách Phát triển Quốc gia, được thực hiện nhằm thúc đẩy địa vị của bumiputera, bao gồm người Mã Lai và các bộ lạc bản địa, trước những người phi bumiputera như người Malaysia gốc Hoa và người Malaysia gốc Ấn. Các chính sách này quy định ưu đãi cho bumiputera trong việc làm, giáo dục, học bổng, kinh doanh, tiếp cận nhà giá rẻ hơn và hỗ trợ tiết kiệm. Tuy nhiên, nó gây ra oán giận rất lớn giữa các dân tộc.",
+      "question": "Nội dung của Chính sách Ưu đãi là gì?",
+      "answer": "",
+      "is_impossible": true
+    }
+  ]
+}

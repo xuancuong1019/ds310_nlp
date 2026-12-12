@@ -222,8 +222,19 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# data
+# Tài liệu nội bộ & môi trường local
+GEMINI.md
+LAB3_SPEC.md
+.agents/
+.venv/
+.env
 data/
-.checkpoints/
-outputs/
-.ipynb_checkpoints/
+vncorenlp/
+*.jar
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
+outputs/llm_cache/*
+!outputs/llm_cache/.gitkeep
+*.bin
+*.pt
+*.safetensors

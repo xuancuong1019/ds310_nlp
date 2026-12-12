@@ -1,0 +1,125 @@
+[
+  {
+    "split": "train",
+    "num_examples": 22765,
+    "num_answerable": 15388,
+    "num_unanswerable": 7377,
+    "unanswerable_pct": 32.41,
+    "unique_titles": 138,
+    "unique_contexts": 4101,
+    "context_words": {
+      "min": 88,
+      "mean": 180.98,
+      "median": 162.0,
+      "p95": 315.0,
+      "p99": 405.0,
+      "max": 1537
+    },
+    "context_chars": {
+      "min": 465,
+      "mean": 834.95,
+      "median": 744.0,
+      "p95": 1462.0,
+      "p99": 1871.2,
+      "max": 7221
+    },
+    "question_words": {
+      "min": 1,
+      "mean": 14.66,
+      "median": 14.0,
+      "p95": 24.0,
+      "p99": 29.0,
+      "max": 53
+    },
+    "answer_words": {
+      "min": 1,
+      "mean": 9.99,
+      "median": 6.0,
+      "p95": 31.0,
+      "p99": 48.0,
+      "max": 150
+    }
+  },
+  {
+    "split": "dev",
+    "num_examples": 5692,
+    "num_answerable": 3852,
+    "num_unanswerable": 1840,
+    "unanswerable_pct": 32.33,
+    "unique_titles": 138,
+    "unique_contexts": 3171,
+    "context_words": {
+      "min": 88,
+      "mean": 179.12,
+      "median": 160.0,
+      "p95": 311.0,
+      "p99": 410.0,
+      "max": 1537
+    },
+    "context_chars": {
+      "min": 478,
+      "mean": 826.93,
+      "median": 736.5,
+      "p95": 1443.0,
+      "p99": 1864.0,
+      "max": 7221
+    },
+    "question_words": {
+      "min": 3,
+      "mean": 14.58,
+      "median": 14.0,
+      "p95": 24.0,
+      "p99": 30.0,
+      "max": 46
+    },
+    "answer_words": {
+      "min": 1,
+      "mean": 9.82,
+      "median": 6.0,
+      "p95": 31.0,
+      "p99": 46.49,
+      "max": 122
+    }
+  },
+  {
+    "split": "private_test_ref",
+    "num_examples": 7301,
+    "num_answerable": 0,
+    "num_unanswerable": 7301,
+    "unanswerable_pct": 100.0,
+    "unique_titles": 48,
+    "unique_contexts": 1241,
+    "context_words": {
+      "min": 93,
+      "mean": 176.78,
+      "median": 160.0,
+      "p95": 297.0,
+      "p99": 399.0,
+      "max": 823
+    },
+    "context_chars": {
+      "min": 474,
+      "mean": 821.35,
+      "median": 749.0,
+      "p95": 1384.0,
+      "p99": 1860.0,
+      "max": 3760
+    },
+    "question_words": {
+      "min": 3,
+      "mean": 14.43,
+      "median": 14.0,
+      "p95": 23.0,
+      "p99": 28.0,
+      "max": 35
+    },
+    "answer_words": {
+      "min": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0
+    }
+  }
+]
