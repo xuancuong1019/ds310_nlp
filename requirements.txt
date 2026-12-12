@@ -1,0 +1,32 @@
+# --- Core Deep Learning & HuggingFace Transformers ---
+torch>=2.1.0
+transformers>=4.40.0
+datasets>=2.18.0
+accelerate>=0.28.0
+evaluate>=0.4.1
+huggingface-hub>=0.22.0
+sentencepiece>=0.2.0
+protobuf>=3.20.0
+
+# --- Vietnamese Word Segmentation (Cho PhoBERT) ---
+pyvi>=0.1.1
+underthesea>=6.8.0
+
+# --- LLM APIs (Chọn/giữ lại các SDK tương ứng với 2 LLM bạn dùng) ---
+google-genai>=0.3.0
+openai>=1.30.0
+groq>=0.9.0
+
+# --- Data Processing, Evaluation & Utilities ---
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.12.0
+scikit-learn>=1.4.0
+tqdm>=4.66.0
+python-dotenv>=1.0.1
+tenacity>=8.2.3
+
+# --- Visualization & Notebook ---
+matplotlib>=3.8.0
+seaborn>=0.13.0
+ipywidgets>=8.1.0

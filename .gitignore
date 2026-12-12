@@ -225,4 +225,5 @@ __marimo__/
 # data
 data/
 .checkpoints/
-
+outputs/
+.ipynb_checkpoints/
