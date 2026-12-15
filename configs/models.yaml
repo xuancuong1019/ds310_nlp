@@ -79,9 +79,9 @@ finetune_models:
     doc_stride: 128
     learning_rate: 1.5e-5
     num_train_epochs: 3
-    per_device_train_batch_size: 4
-    per_device_eval_batch_size: 16
-    gradient_accumulation_steps: 4
+    per_device_train_batch_size: 2
+    per_device_eval_batch_size: 8
+    gradient_accumulation_steps: 8
     gradient_checkpointing: true
     needs_word_segmentation: false
     use_slow_phobert_adapter: false
