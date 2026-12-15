@@ -111,7 +111,7 @@ def load_quantized_llm(
 ) -> Tuple[Any, Any]:
     """Nạp LLM 4-bit NF4 (float16 compute dtype) tối ưu cho GPU T4 15 GB VRAM."""
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     tokenizer = AutoTokenizer.from_pretrained(pretrained_name, use_fast=True)
     tokenizer.padding_side = padding_side
@@ -119,35 +119,31 @@ def load_quantized_llm(
         tokenizer.pad_token = tokenizer.eos_token
         tokenizer.pad_token_id = tokenizer.eos_token_id
 
-    bnb_config = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.float16,
-        bnb_4bit_use_double_quant=True,
-    )
-
-    load_kwargs: Dict[str, Any] = {
-        "device_map": "auto",
-        "low_cpu_mem_usage": True,
-        "quantization_config": bnb_config,
-    }
-    try:
-        model = AutoModelForCausalLM.from_pretrained(pretrained_name, **load_kwargs)
-    except Exception as exc:
-        if already_quantized_4bit:
-            logger.warning(
-                "Fallback nạp pre-quantized 4-bit model không ghi đè quantization_config (%s): %s",
-                pretrained_name,
-                exc,
-            )
-            model = AutoModelForCausalLM.from_pretrained(
-                pretrained_name,
-                device_map="auto",
-                low_cpu_mem_usage=True,
-                torch_dtype=torch.float16,
-            )
-        else:
-            raise
+    if already_quantized_4bit:
+        cfg = AutoConfig.from_pretrained(pretrained_name)
+        q_cfg = getattr(cfg, "quantization_config", None)
+        if isinstance(q_cfg, dict):
+            q_cfg["bnb_4bit_compute_dtype"] = "float16"
+        model = AutoModelForCausalLM.from_pretrained(
+            pretrained_name,
+            config=cfg,
+            device_map="auto",
+            low_cpu_mem_usage=True,
+            torch_dtype=torch.float16,
+        )
+    else:
+        bnb_config = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.float16,
+            bnb_4bit_use_double_quant=True,
+        )
+        model = AutoModelForCausalLM.from_pretrained(
+            pretrained_name,
+            device_map="auto",
+            low_cpu_mem_usage=True,
+            quantization_config=bnb_config,
+        )
 
     model.eval()
     model.config.pad_token_id = tokenizer.pad_token_id
@@ -156,6 +152,7 @@ def load_quantized_llm(
         model.generation_config.temperature = None
         model.generation_config.top_p = None
         model.generation_config.top_k = None
+        model.generation_config.max_length = None
         model.generation_config.pad_token_id = tokenizer.pad_token_id
 
     return model, tokenizer
@@ -213,22 +210,28 @@ def generate_batch_responses(
         decoded = tokenizer.batch_decode(gen_ids, skip_special_tokens=True)
         return [d.strip() for d in decoded]
 
+    oom_occurred = False
     try:
         return _run_once(prompts)
     except RuntimeError as exc:
         is_oom = "out of memory" in str(exc).lower()
         if not is_oom or len(prompts) <= 1:
             raise
+        oom_occurred = True
+
+    if oom_occurred:
         logger.warning(
-            "Gặp OOM với batch_size=%d -> giải phóng cache và tự động chạy lại từng mẫu đơn (batch_size=1).",
+            "Gặp OOM với batch_size=%d -> giải phóng bộ nhớ và tự động chạy lại từng mẫu đơn (batch_size=1).",
             len(prompts),
         )
+        gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
         results: List[str] = []
         for single_prompt in prompts:
             results.extend(_run_once([single_prompt]))
         return results
+    return []
 
 
 def run_llm_inference_for_records(
